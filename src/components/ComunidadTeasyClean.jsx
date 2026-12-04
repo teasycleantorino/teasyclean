@@ -1,11 +1,18 @@
 import { useEffect, useState } from "react";
 import { createClient } from "@supabase/supabase-js";
 
-const SUPABASE_URL = (import.meta.env.VITE_SUPABASE_URL || "").trim();
-const SUPABASE_ANON_KEY = (import.meta.env.VITE_SUPABASE_ANON_KEY || "").trim();
+const SUPABASE_URL = (
+  import.meta.env.VITE_SUPABASE_URL ||
+  "https://xuxxpyggmoeinhuuipvm.supabase.co"
+).trim();
+
+const SUPABASE_ANON_KEY = (
+  import.meta.env.VITE_SUPABASE_ANON_KEY ||
+  "sb_publishable_B0hw491TpvevSFv7PCfaeQ_oKkia0SG"
+).trim();
 
 const isSupabaseConfigured =
-  SUPABASE_URL.startsWith("https://") && SUPABASE_ANON_KEY.length > 20;
+  SUPABASE_URL.startsWith("https://") && SUPABASE_ANON_KEY.length > 10;
 
 const supabase = isSupabaseConfigured
   ? createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
